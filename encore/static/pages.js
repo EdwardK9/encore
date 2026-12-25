@@ -43,13 +43,13 @@ async function traktReview() {
     check.disabled = p.state === "working";
     if (p.state === "working") out.replaceChildren(h("p", {class: "note"}, "Comparing Plex with Trakt. The first time can take several minutes, and you can leave this page."));
     else if (p.state === "failed") out.replaceChildren(h("p", {class: "note bad"}, p.error));
-    else if (p.state === "ready") out.replaceChildren(
+    else if (p.state === "ready") out.replaceChildren(h("div", {},
       h("h2", {style: "margin-top:2rem"}, p.total ? `${plural(p.total, "play")} ready to send` : "Trakt is already up to date"),
       h("div", {class: "row", style: "margin:1rem 0"},
         h("button", {class: "btn", onclick: press(async () => { await api("trakt/mode", {mode: "all"}); await api("run/trakt", {}).catch(() => {}); reload(); })},
           p.total ? "Send these and keep syncing" : "Keep it in sync"),
         p.total > 0 && h("button", {class: "btn plain", onclick: press(async () => { await api("trakt/mode", {mode: "new"}); reload(); })}, "Only sync from now on")),
-      p.total > p.items.length && h("p", {class: "small soft"}, `Showing the latest ${p.items.length}.`), list(p.items));
+      p.total > p.items.length && h("p", {class: "small soft"}, `Showing the latest ${p.items.length}.`), list(p.items)));
   }
   function watch() { every(1500, async () => { const p = await api("trakt/preview"); paint(p); return p.state === "working"; }); paint({state: "working"}); }
   const now = await api("trakt/preview");
