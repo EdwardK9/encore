@@ -1,0 +1,19 @@
+name: Tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -r requirements.txt pytest pillow
+      - run: python -m pytest -q
+      - run: docker build -t encore .
+      - name: The container starts
+        run: |
+          docker run -d --name encore -p 8477:8477 encore
+          for i in $(seq 20); do curl -fs localhost:8477/health && exit 0; sleep 1; done
+          docker logs encore; exit 1

@@ -1,0 +1,14 @@
+services:
+  encore:
+    build: .
+    container_name: encore
+    restart: unless-stopped
+    ports:
+      - "8477:8477"
+    volumes:
+      - /mnt/user/appdata/encore:/data
+    environment:
+      - TZ=Europe/London
+      # Uncomment to ask for a password (any username works). Do this if you
+      # open Encore up outside your home network.
+      # - APP_PASSWORD=choose-something
