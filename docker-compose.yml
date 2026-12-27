@@ -1,6 +1,7 @@
 services:
   encore:
     build: .
+    pull_policy: build  # so redeploying in Portainer picks up new code
     container_name: encore
     restart: unless-stopped
     ports:

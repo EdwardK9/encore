@@ -9,7 +9,7 @@ A small self-hosted app that ties Plex, Trakt and Spotify together.
 ## Install with Portainer
 
 1. Go to **Stacks**, **Add stack**, and choose **Repository**.
-2. Name it `encore`. Repository URL: `https://github.com/EdwardK9/encore`. Reference: `refs/heads/main`. Compose path: `docker-compose.yml`.
+2. Name it `encore`. Repository URL: `https://github.com/EdwardK9/encore`. Reference: `refs/heads/main`. Compose path: `docker-compose.yml`. Newer versions of Portainer ask for a **Source** instead of a URL: press **Create new source** and enter the URL there.
 3. If the repository is private, turn on **Authentication** and use a GitHub token that can read it.
 4. Press **Deploy the stack**, then open `http://<your server>:8477` and go to **Setup**.
 
